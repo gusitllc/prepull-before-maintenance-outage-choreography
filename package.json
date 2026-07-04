@@ -1,0 +1,27 @@
+{
+  "name": "prepull-before-maintenance-outage-choreography",
+  "version": "1.0.0",
+  "description": "Defensive-publication reference implementation: A unified deploy control loop that runs the cold image pull while traffic still serves, gates the maintenance flip on a DaemonSet image-present barrier, and derives the maintenance-lock TTL from the rollout timeout as a consistency invariant.",
+  "license": "AGPL-3.0-or-later",
+  "private": false,
+  "type": "module",
+  "author": "Gustavo Assuncao, PhD (Gus IT LLC)",
+  "homepage": "https://github.com/gusitllc/prepull-before-maintenance-outage-choreography",
+  "keywords": [
+    "prepull-before-maintenance",
+    "DaemonSet image-present barrier",
+    "maintenance-window minimization",
+    "cold image pull",
+    "ternary rollout supervisor",
+    "TTL consistency invariant",
+    "zero-downtime deploy",
+    "Kubernetes CD choreography"
+  ],
+  "scripts": {
+    "start": "node src/example.js",
+    "test": "node src/example.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

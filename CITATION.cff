@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference this defensive publication, please cite it as below."
+title: "Outage-Window Minimization Choreography: Prepull-Before-Maintenance with DaemonSet Readiness as an Image-Present Barrier"
+abstract: >-
+  This defensive publication discloses a unified control loop for minimizing the user-facing outage of a Recreate-class Kubernetes deployment whose image is large and whose nodes cold-pull slowly. The mechanism sequences build and image warm-up before the edge is ever flipped to a maintenance page, so the slow cold pull happens while production traffic still flows. Warm-up is performed by a DaemonSet whose container image IS the target workload image and whose readiness probe is trivially true; because a pod cannot reach Ready without its image being present, numberReady == desiredNumberScheduled becomes a precise per-node image-present barrier that gates when maintenance is engaged. The DaemonSet persists afterward as a garbage-collection cache pin. A prepull miss degrades gracefully into a three-valued rollout supervisor that distinguishes a real failure signal from a still-pulling pod, preventing false rollbacks. The maintenance-lock TTL is derived arithmetically from the rollout timeout as a consistency invariant, so a background watchdog can never expose a half-rolled pod. A measured ~13-minute outage collapsed to pod-swap time. Published 2026-07-03 to establish dated public prior art.
+type: report
+authors:
+  - family-names: "Assuncao"
+    given-names: "Gustavo"
+    affiliation: "Gus IT LLC (Florida, USA)"
+version: "1.0"
+date-released: "2026-07-03"
+license: AGPL-3.0-or-later
+keywords:
+  - prepull-before-maintenance
+  - DaemonSet image-present barrier
+  - maintenance-window minimization
+  - cold image pull
+  - ternary rollout supervisor
+  - TTL consistency invariant
+  - zero-downtime deploy
+  - Kubernetes CD choreography
+repository-code: "https://github.com/gusitllc/prepull-before-maintenance-outage-choreography"

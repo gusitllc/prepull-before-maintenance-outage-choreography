@@ -1,0 +1,14 @@
+{
+  "name": "prepull-before-maintenance-outage-choreography",
+  "description": "A unified deploy control loop that runs the cold image pull while traffic still serves, gates the maintenance flip on a DaemonSet image-present barrier, and derives the maintenance-lock TTL from the rollout timeout as a consistency invariant.",
+  "topics": [
+    "kubernetes",
+    "continuous-delivery",
+    "zero-downtime-deployment",
+    "defensive-publication",
+    "daemonset",
+    "prior-art"
+  ],
+  "visibility": "public",
+  "homepage": ""
+}
